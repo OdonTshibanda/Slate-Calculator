@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slate Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Basic&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator" aria-label="Calculator">
+      <header class="calculator-header">
+        <div>
+          <p class="eyebrow">Everyday utility</p>
+          <h1>Calculator</h1>
+        </div>
+        <span class="status-dot" aria-label="Ready"></span>
+      </header>
+
+      <div class="display" aria-live="polite">
+        <div class="expression" id="expression">&nbsp;</div>
+        <div class="result" id="result">0</div>
+      </div>
+
+      <div class="keypad">
+        <button class="key key-muted" data-action="clear" type="button">AC</button>
+        <button class="key key-muted" data-action="backspace" type="button" aria-label="Delete last character">DEL</button>
+        <button class="key key-muted" data-value="%" type="button">%</button>
+        <button class="key key-operator" data-value="/" type="button" aria-label="Divide">/</button>
+
+        <button class="key" data-value="7" type="button">7</button>
+        <button class="key" data-value="8" type="button">8</button>
+        <button class="key" data-value="9" type="button">9</button>
+        <button class="key key-operator" data-value="*" type="button" aria-label="Multiply">x</button>
+
+        <button class="key" data-value="4" type="button">4</button>
+        <button class="key" data-value="5" type="button">5</button>
+        <button class="key" data-value="6" type="button">6</button>
+        <button class="key key-operator" data-value="-" type="button" aria-label="Subtract">-</button>
+
+        <button class="key" data-value="1" type="button">1</button>
+        <button class="key" data-value="2" type="button">2</button>
+        <button class="key" data-value="3" type="button">3</button>
+        <button class="key key-operator" data-value="+" type="button" aria-label="Add">+</button>
+
+        <button class="key key-zero" data-value="0" type="button">0</button>
+        <button class="key" data-value="." type="button">.</button>
+        <button class="key key-equals" data-action="equals" type="button">=</button>
+      </div>
+
+      <footer class="calculator-footer">
+        <span>Keyboard ready</span>
+        <span>v1.0</span>
+      </footer>
+    </section>
+
+    <aside class="history-panel" aria-label="Calculation history">
+      <div class="history-heading">
+        <div>
+          <p class="eyebrow">Your recent work</p>
+          <h2>History</h2>
+        </div>
+        <button class="clear-history" id="clearHistory" type="button">Clear</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <p class="empty-history">Your calculations will appear here.</p>
+      </div>
+    </aside>
+  </main>
+  <div class="link">
+    <a href="https://github.com/OdonTshibanda" class="visit-github">Visit My Github</a><span>😎</span>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

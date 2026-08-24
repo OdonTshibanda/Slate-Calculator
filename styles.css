@@ -1,0 +1,266 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #18231f;
+  --muted: #708078;
+  --paper: #f5f6f1;
+  --panel: #ffffff;
+  --line: #dfe5dd;
+  --soft: #edf1ea;
+  --accent: #e07a4f;
+  --accent-dark: #bb5731;
+  --green: #527d64;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(82, 125, 100, 0.1), transparent 40%), linear-gradient(315deg, rgba(224, 122, 79, 0.09), transparent 36%);
+  content: "";
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(310px, 430px) minmax(240px, 310px);
+  gap: 30px;
+  width: min(100% - 40px, 800px);
+  margin: 0 auto;
+  padding: 7vh 0;
+}
+
+.calculator,
+.history-panel {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 24px 60px rgba(39, 55, 45, 0.1);
+}
+
+.calculator {
+  padding: 26px;
+}
+
+.calculator-header,
+.history-heading,
+.calculator-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--green);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 5px rgba(82, 125, 100, 0.12);
+}
+
+.display {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 150px;
+  margin: 28px 0 18px;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid #26332d;
+  background: #26332d;
+  color: #f6f7ef;
+  text-align: right;
+}
+
+.expression {
+  min-height: 24px;
+  overflow: hidden;
+  color: #a6b9a9;
+  font-family: "DM Mono", monospace;
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result {
+  overflow: hidden;
+  font-family: "DM Mono", monospace;
+  font-size: clamp(2.2rem, 9vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: -0.08em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  min-height: 62px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  font: 500 1.15rem "DM Mono", monospace;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.key:hover {
+  border-color: var(--green);
+  background: #f4f7f1;
+}
+
+.key:active {
+  transform: translateY(2px);
+}
+
+.key:focus-visible,
+.clear-history:focus-visible {
+  outline: 3px solid rgba(224, 122, 79, 0.38);
+  outline-offset: 2px;
+}
+
+.key-muted {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.key-operator {
+  border-color: rgba(82, 125, 100, 0.3);
+  background: #e8f0e8;
+  color: var(--green);
+}
+
+.key-equals {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.key-equals:hover {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+}
+
+.key-zero {
+  grid-column: span 2;
+}
+
+.calculator-footer {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.history-panel {
+  align-self: start;
+  min-height: 290px;
+  padding: 24px;
+}
+
+.clear-history {
+  border: 0;
+  border-bottom: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font: 600 0.75rem "Space Grotesk", sans-serif;
+}
+
+.history-list {
+  margin-top: 32px;
+}
+
+.empty-history {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.history-item {
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+
+.history-expression {
+  overflow: hidden;
+  color: var(--muted);
+  font: 0.72rem "DM Mono", monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-result {
+  margin-top: 4px;
+  color: var(--ink);
+  font: 500 1.1rem "DM Mono", monospace;
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    width: min(100% - 24px, 440px);
+    padding: 24px 0;
+  }
+
+  .calculator {
+    padding: 18px;
+  }
+
+  .history-panel {
+    min-height: 0;
+  }
+}
+.link{
+  text-align: center;
+  margin: 50px 0;
+}
+.visit-github{
+  text-decoration: underline;
+  color: #0a0a0a;
+  font-family: 'Basic', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+}
